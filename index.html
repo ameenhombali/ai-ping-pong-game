@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="AI PING PONG – Human vs AI. A modern browser-based Pong game with intelligent AI opponents." />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>AI PING PONG – Human vs AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <div class="glow glow-left"></div>
+    <div class="glow glow-right"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <p class="eyebrow">ARCADE SIMULATION</p>
+      <h1 class="title">
+        <span class="title-ai">AI</span> PING PONG
+      </h1>
+      <p class="subtitle">Human vs AI &mdash; First to <span class="accent">5</span> wins</p>
+    </header>
+
+    <main class="main">
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="score-panel score-panel-human">
+          <span class="score-label">
+            <span class="label-dot label-dot-human"></span>
+            YOU
+          </span>
+          <span class="score-value" id="humanScore">0</span>
+          <span class="score-hint" id="humanControlHint">W / S or &uarr; / &darr;</span>
+        </div>
+
+        <div class="score-center">
+          <span class="score-vs">VS</span>
+          <div class="match-info">
+            <span class="match-badge" id="difficultyBadge">MEDIUM</span>
+            <span class="match-target">RACE TO 5</span>
+          </div>
+        </div>
+
+        <div class="score-panel score-panel-ai">
+          <span class="score-label">
+            <span class="label-dot label-dot-ai"></span>
+            AI
+          </span>
+          <span class="score-value" id="aiScore">0</span>
+          <span class="score-hint" id="aiHint">Adaptive opponent</span>
+        </div>
+      </section>
+
+      <div class="game-shell">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" width="960" height="540" aria-label="Ping Pong game arena" role="img">
+            Your browser does not support the HTML5 Canvas API. Please use a modern browser to play.
+          </canvas>
+          <p class="touch-hint" id="touchHint" aria-hidden="true">Touch &amp; drag on the arena to move your paddle</p>
+
+          <!-- Overlay: start / pause / win -->
+          <div class="overlay" id="overlay">
+            <div class="overlay-card" id="overlayCard">
+              <p class="overlay-kicker" id="overlayKicker">READY TO PLAY</p>
+              <h2 class="overlay-title" id="overlayTitle">AI PING PONG</h2>
+              <p class="overlay-message" id="overlayMessage">
+                Defeat the AI in a race to 5 points. Choose a difficulty, then press Start.
+              </p>
+              <div class="overlay-actions">
+                <button class="btn btn-primary" id="overlayPrimaryBtn" type="button">Start Game</button>
+                <button class="btn btn-ghost" id="overlaySecondaryBtn" type="button">Restart</button>
+              </div>
+              <p class="overlay-tip" id="overlayTip">Tip: You can also press <kbd>Space</kbd> to start or pause.</p>
+            </div>
+          </div>
+
+          <div class="status-pill" id="statusPill" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Ready</span>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="controls-left">
+            <button class="btn btn-primary btn-sm" id="startBtn" type="button">
+              <span class="btn-icon" aria-hidden="true">&#9654;</span> Start
+            </button>
+            <button class="btn btn-secondary btn-sm" id="pauseBtn" type="button">
+              <span class="btn-icon" aria-hidden="true">&#10074;&#10074;</span> Pause
+            </button>
+            <button class="btn btn-secondary btn-sm" id="restartBtn" type="button">
+              <span class="btn-icon" aria-hidden="true">&#8634;</span> Restart
+            </button>
+          </div>
+
+          <div class="controls-right">
+            <label class="difficulty-label" for="difficultySelect">
+              <span class="difficulty-label-text">Difficulty</span>
+              <select id="difficultySelect" class="difficulty-select">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+                <option value="impossible">Impossible</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <section class="help-row" aria-label="Controls help">
+        <div class="help-card">
+          <span class="help-key">W / S</span>
+          <span class="help-desc">Move paddle</span>
+        </div>
+        <div class="help-card">
+          <span class="help-key">&uarr; / &darr;</span>
+          <span class="help-desc">Move paddle</span>
+        </div>
+        <div class="help-card">
+          <span class="help-key">Space</span>
+          <span class="help-desc">Start / Pause</span>
+        </div>
+        <div class="help-card">
+          <span class="help-key">R</span>
+          <span class="help-desc">Restart match</span>
+        </div>
+        <div class="help-card help-card-touch">
+          <span class="help-key">Touch</span>
+          <span class="help-desc">Drag to move paddle</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with HTML5 Canvas, CSS3 &amp; vanilla JavaScript. <span class="footer-muted">No external game libraries.</span></p>
+    </footer>
+  </div>
+
+  <!-- Scripts: physics and AI first, then main game orchestrator -->
+  <script src="physics.js"></script>
+  <script src="ai.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
